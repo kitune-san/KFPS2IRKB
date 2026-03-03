@@ -218,7 +218,6 @@ module KFPS2KB #(
         else if (clear_keycode) begin
             irq         <= 1'b0;
             keycode     <= 8'h00;
-            break_flag  <= 1'b0;
         end
         else if (error_flag) begin
             // Error
@@ -233,10 +232,21 @@ module KFPS2KB #(
                 keycode     <= 8'hFF;
                 break_flag  <= 1'b0;
             end
+            else if (register == 8'hFA) begin
+                // ACK
+                irq         <= 1'b0;
+                keycode     <= 8'h00;
+                break_flag  <= 1'b0;
+            end
             else if (register == 8'hF0) begin
                 irq         <= 1'b0;
                 keycode     <= 8'h00;
                 break_flag  <= 1'b1;
+            end
+            else if ((register == 8'hE0) || (register == 8'hE1)) begin
+                // Extended key prefix
+                irq         <= 1'b0;
+                keycode     <= 8'h00;
             end
             else begin
                 // Make code
