@@ -218,6 +218,7 @@ module KFPS2KB #(
         else if (clear_keycode) begin
             irq         <= 1'b0;
             keycode     <= 8'h00;
+            break_flag  <= 1'b0;
         end
         else if (error_flag) begin
             // Error
